@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Film budgets and box office in 2,199 titles</title>
+  <meta name="description" content="A study of production budgets, gross multiples and box-office concentration in 2,199 films from the TMDB 5000 snapshot.">
+  <link rel="stylesheet" href="style.css">
+  <script src="report.js" defer></script>
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Report navigation">
+    <a class="brand" href="#top"><span aria-hidden="true">◉</span> Film economics</a>
+    <div><a href="#multiples">Multiples</a><a href="#shares">Concentration</a><a href="#methods">Methods</a></div>
+  </nav>
+</header>
+<main id="top">
+  <div class="opening">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">TMDB 5000 &nbsp; / &nbsp; 2000–2015</p>
+        <h1>Does a bigger budget go <em>further?</em></h1>
+        <p class="lead">The highest-budget group earned nearly 30 times the median box office of the lowest. Divide each film’s gross by its production budget, and the gap shrinks to <strong>0.15×</strong> between the two medians.</p>
+        <p class="byline">Nicolas Zhang &nbsp; · &nbsp; 2,199 films with usable financial records</p>
+      </div>
+      <figure class="screen">
+        <div class="switch" id="metric" aria-label="Measure" role="group">
+          <button aria-pressed="true">Median gross</button><button aria-pressed="false">Median multiple</button>
+        </div>
+        <div id="tiers" class="bars" aria-live="polite"></div>
+        <figcaption id="tierNote"></figcaption>
+      </figure>
+    </div>
+  </div>
+  <section class="wrap split">
+    <div>
+      <p class="kicker">Scale</p>
+      <h2>Ticket sales rise with budget.</h2>
+      <p>Median reported gross rises in every budget group, from $10.15 million to $301.73 million. The rank correlation between budget and gross is <strong>0.720</strong>.</p>
+      <p>For films with the same release year and genre labels, the fitted model associates twice the budget with <strong>1.93 times</strong> the gross. Distribution reach and marketing could influence both amounts.</p>
+    </div>
+    <figure>
+      <a href="scatter.png"><img src="scatter.png" alt="Scatter of 2,199 films on logarithmic axes. Gross generally rises with budget, with substantial variation at similar budgets."></a>
+      <figcaption>Each point is a film. The dashed line marks gross equal to budget. The solid line uses the budget-only log model for 2,198 films with genre tags. Select the plot to enlarge.</figcaption>
+    </figure>
+  </section>
+  <section class="wrap split" id="multiples">
+    <div>
+      <p class="kicker">Gross per budget dollar</p>
+      <h2>Which films clear the bar?</h2>
+      <p>At 1× and 2×, the highest-budget group has the largest share above the threshold. At 3×, the lowest-budget group leads. Its middle half spans <strong>0.59× to 7.18×</strong>, compared with <strong>1.600× to 3.915×</strong> in the highest group.</p>
+      <p>A 2× multiple means two dollars of ticket sales per dollar of production budget. Theaters and distributors share the proceeds. Marketing, financing and distribution also cost money. Calculating profit or ROI requires actual receipts and full costs.</p>
+    </div>
+    <figure>
+      <h3>Share reaching at least</h3>
+      <div class="switch" id="threshold" role="group" aria-label="Gross-to-budget threshold">
+        <button aria-pressed="true">1×</button><button aria-pressed="false">2×</button><button aria-pressed="false">3×</button>
+      </div>
+      <div id="hits" class="bars" aria-live="polite"></div>
+      <figcaption>Each percentage uses all films in its budget group. Thresholds describe ticket sales, with no assumption about break-even costs.</figcaption>
+    </figure>
+  </section>
+  <aside>
+    <div class="wrap split">
+      <div>
+        <p class="kicker">One film’s influence</p>
+        <h2><em>Paranormal Activity</em> and the average</h2>
+        <p>TMDB records a $15,000 budget and $193.36 million in gross. That produces a 12,890× multiple. The Numbers lists a $450,000 budget and $194.18 million worldwide, about 432×. The analysis keeps TMDB’s figures and tests the effect of excluding the film.</p>
+        <a href="https://www.the-numbers.com/movie/Paranormal-Activity-%282009%29">Compare the source record</a>
+      </div>
+      <div>
+        <table>
+          <caption>Lowest budget tier, fixed boundaries</caption>
+          <thead><tr><th>Measure</th><th>All 444</th><th>Without this film</th></tr></thead>
+          <tbody><tr><th>Mean</th><td>39.03×</td><td>10.02×</td></tr>
+          <tr><th>Median</th><td>2.383×</td><td>2.382×</td></tr></tbody>
+        </table>
+        <p>The film accounts for 74.4% of the sum of individual multiples in its group. The median barely moves when it leaves.</p>
+      </div>
+    </div>
+  </aside>
+  <section class="wrap split" id="shares">
+    <div>
+      <p class="kicker">Concentration</p>
+      <h2>Where did the box office go?</h2>
+      <p>The 220 highest-grossing films accounted for <strong>46.97%</strong> of the sample’s ticket sales. The 220 biggest budgets accounted for <strong>34.69%</strong> of production spending. Each ranking can include different films.</p>
+      <p>Grouping by budget alone answers a different question. The highest tier represents 18.64% of films, 51.52% of total sample budget and 55.03% of total sample gross.</p>
+    </div>
+    <figure>
+      <div class="switch" id="topGroup" role="group" aria-label="Top fraction of films">
+        <button aria-pressed="false">1%</button><button aria-pressed="false">5%</button><button aria-pressed="true">10%</button><button aria-pressed="false">20%</button>
+      </div>
+      <div id="ranking" aria-live="polite"></div>
+      <figcaption>Each bar spans 100% of its own sample total. Film counts round up, with ties ordered by TMDB ID.</figcaption>
+    </figure>
+  </section>
+  <section class="wrap split">
+    <figure>
+      <a href="lorenz.png"><img src="lorenz.png" alt="The gross Lorenz curve falls farther below the equality line than the budget curve. Gross Gini 0.631, budget Gini 0.508."></a>
+      <figcaption>Starting with the smallest amounts, the curves trace the share accumulated as each film is added. Equal amounts would follow the diagonal.</figcaption>
+    </figure>
+    <div>
+      <h2>Gross is more concentrated across these films.</h2>
+      <p>The Gini coefficient summarizes the gap between each curve and the diagonal. Zero means equal amounts. Reported gross has a Gini of <strong>0.631</strong>, compared with <strong>0.508</strong> for budgets.</p>
+      <p>The ordering held after removing the 22 highest grosses and after adjusting for inflation. Within the horror label it reversed. On a 2015-dollar basis, the gross Gini was 0.495 and the budget Gini was 0.518.</p>
+      <p>These figures describe the films in this dataset. Measuring market power would require ownership, competition and market coverage data.</p>
+    </div>
+  </section>
+  <section class="wrap" id="methods">
+    <p class="kicker">Research notes</p>
+    <h2>How the comparison works</h2>
+    <details open><summary>Coverage and financial reporting</summary>
+      <p>Of 4,803 source records, 3,381 were dated releases in 2000–2015. At least one financial amount was zero for 1,172 films. Treating zeros as unverified and excluding 10 more records with positive amounts below 1,000 left 2,199 films. The positive-pair group had a median of 531 TMDB votes versus 37 for the other records. This selection could affect every comparison.</p>
+      <p>The curated snapshot has limited coverage. Amounts are interpreted as nominal USD and gross as intended worldwide box office. Neither convention is verified for every film. Including films with usable gross regardless of budget yields 2,313 titles and a gross Gini of 0.641.</p>
+    </details>
+    <details><summary>Budget groups, regression and uncertainty</summary>
+      <p>Budget quintiles keep ties together. The upper cutoffs are $11M, $24M, $40M and $75M. The highest-minus-lowest median difference has a 95% bootstrap interval of −0.501× to 0.551× from 5,000 within-group resamples. Expanding the historical window and regrouping reverses the ordering.</p>
+      <p>Two log–log regressions use the same 2,198 genre-known films. The year- and genre-adjusted elasticity is 0.950 (HC3 95% interval 0.863–1.037). Budget also enters the denominator, so the log-multiple slope equals the gross elasticity minus one. These estimates measure associations.</p>
+    </details>
+    <details><summary>Inflation, years and genres</summary>
+      <p>Scaling both amounts by U.S. CPI-U for 2015 divided by release-year CPI-U gives approximate Ginis of 0.626 for gross and 0.506 for budgets. This approximation cannot capture local ticket prices or the timing of production spending. Within-year gross Ginis range from 0.540 in 2000 to 0.686 in 2009. Genre comparisons include overlapping labels with at least 100 films each.</p>
+    </details>
+    <div class="links">
+      <a href="https://github.com/nicolas6060606-dotcom/movie-budget-box-office">GitHub repository</a>
+      <a href="https://github.com/nicolas6060606-dotcom/movie-budget-box-office/blob/main/analysis.ipynb">Budget notebook</a>
+      <a href="https://github.com/nicolas6060606-dotcom/movie-budget-box-office/blob/main/concentration.ipynb">Concentration notebook</a>
+      <a href="https://github.com/nicolas6060606-dotcom/movie-budget-box-office/blob/main/data/README.md">Sources and cleaning</a>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <p>Data from <a href="https://www.themoviedb.org/">TMDB</a> via the <a href="https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata">Kaggle TMDB 5000 snapshot</a> and the <a href="https://www.bls.gov/regions/northeast/data/consumerpriceindex_us_table.htm">U.S. Bureau of Labor Statistics</a>.</p>
+  <p>This product uses the TMDB API but is not endorsed or certified by TMDB. OpenAI Codex assisted with programming, statistical checks, writing and design.</p>
+</div></footer>
+</body>
+</html>
+

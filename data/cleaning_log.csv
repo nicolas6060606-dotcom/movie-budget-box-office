@@ -1,0 +1,9 @@
+Rule applied in order,Films remaining,Excluded at this step
+Input CSV,4803,0
+Keep one copy of each exact row and require a TMDB ID,4803,0
+Require Released status,4795,8
+Require a valid release date,4794,1
+Keep 2000–2015 releases,3381,1413
+Require positive finite production budget,2607,774
+Require positive finite reported gross,2209,398
+"Require both amounts at least $1,000 (primary sample)",2199,10
